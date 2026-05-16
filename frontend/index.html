@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Time Predictor</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="bg-circle circle1"></div>
+        <div class="bg-circle circle2"></div>
+        <div class="bg-circle circle3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-icon">
+                <i class="fas fa-motorcycle"></i>
+            </div>
+            <h1>Delivery Time <span>Predictor</span></h1>
+            <p>AI powered food delivery time estimation using Machine Learning</p>
+        </div>
+
+        <!-- Form Card -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-sliders-h"></i>
+                <h2>Enter Delivery Details</h2>
+            </div>
+
+            <form id="predictionForm">
+
+                <!-- Row 1 -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-cloud-sun"></i> Weather Conditions</label>
+                        <select id="weather">
+                            <option value="Sunny">☀️ Sunny</option>
+                            <option value="Cloudy">☁️ Cloudy</option>
+                            <option value="Stormy">⛈️ Stormy</option>
+                            <option value="Sandstorms">🌪️ Sandstorms</option>
+                            <option value="Fog">🌫️ Fog</option>
+                            <option value="Windy">💨 Windy</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-traffic-light"></i> Road Traffic Density</label>
+                        <select id="traffic">
+                            <option value="Low">🟢 Low</option>
+                            <option value="Medium">🟡 Medium</option>
+                            <option value="High">🟠 High</option>
+                            <option value="Jam">🔴 Jam</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-city"></i> City Type</label>
+                        <select id="city">
+                            <option value="Urban">🏙️ Urban</option>
+                            <option value="Metropolitan">🌆 Metropolitan</option>
+                            <option value="Semi-Urban">🏘️ Semi-Urban</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar-alt"></i> Festival</label>
+                        <select id="festival">
+                            <option value="No">🙅 No Festival</option>
+                            <option value="Yes">🎉 Festival Day</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 3 -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-utensils"></i> Type of Order</label>
+                        <select id="order_type">
+                            <option value="Snack">🍟 Snack</option>
+                            <option value="Meal">🍱 Meal</option>
+                            <option value="Drinks">🥤 Drinks</option>
+                            <option value="Buffet">🍽️ Buffet</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-bicycle"></i> Type of Vehicle</label>
+                        <select id="vehicle_type">
+                            <option value="motorcycle">🏍️ Motorcycle</option>
+                            <option value="scooter">🛵 Scooter</option>
+                            <option value="electric_scooter">⚡ Electric Scooter</option>
+                            <option value="bicycle">🚲 Bicycle</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 4 -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-clock"></i> Order Hour (0-23)</label>
+                        <input type="number" id="order_hour" placeholder="e.g. 14" min="0" max="23" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-route"></i> Distance (km)</label>
+                        <input type="number" id="distance" placeholder="e.g. 5.5" min="0" step="0.1" required>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="predict-btn">
+                    <i class="fas fa-brain"></i>
+                    Predict Delivery Time
+                </button>
+
+            </form>
+        </div>
+
+        <!-- Result Card -->
+        <div class="result-card" id="resultCard">
+            <div class="result-icon">
+                <i class="fas fa-clock"></i>
+            </div>
+            <p class="result-label">Estimated Delivery Time</p>
+            <div class="result-time" id="resultTime">-- mins</div>
+            <p class="result-message" id="resultMessage"></p>
+            <div class="result-badges" id="resultBadges"></div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>🤖 Powered by Random Forest ML Model &nbsp;|&nbsp; R² Score: 0.84 &nbsp;|&nbsp; MAE: 2.99 mins</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
